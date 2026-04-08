@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ToDo Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-4">
+  <h2 class="mb-4">📋 ToDo Dashboard</h2>
+
+  <!-- Add Task -->
+  <form action="/tasks" method="POST" class="card p-3 mb-4 shadow-sm">
+    <input name="title" class="form-control mb-2" placeholder="Task title" required>
+    <textarea name="description" class="form-control mb-2" placeholder="Description"></textarea>
+    <button class="btn btn-primary">Add Task</button>
+  </form>
+
+  <!-- Filters -->
+  <div class="mb-3">
+    <button class="btn btn-outline-secondary" onclick="filterTasks('all')">All</button>
+    <button class="btn btn-outline-success" onclick="filterTasks('completed')">Completed</button>
+    <button class="btn btn-outline-warning" onclick="filterTasks('pending')">Pending</button>
+  </div>
+
+  <!-- Search -->
+  <input id="search" class="form-control mb-3" placeholder="Search..." onkeyup="searchTasks()">
+
+  <!-- Task List -->
+  <div id="taskList" class="row">
+    <% tasks.forEach(task => { %>
+      <div class="col-md-4 task-card" data-status="<%= task.status %>">
+        <div class="card mb-3 shadow-sm">
+          <div class="card-body">
+            <h5><%= task.title %></h5>
+            <p><%= task.description %></p>
+            <small><%= task.createdAt %></small>
+
+            <div class="mt-2 d-flex justify-content-between">
+              <button onclick="toggleStatus('<%= task.id %>','<%= task.status %>')" class="btn btn-sm btn-success">
+                ✓
+              </button>
+              <button onclick="deleteTask('<%= task.id %>')" class="btn btn-sm btn-danger">
+                🗑
+              </button>
+            </div>
+
+            <span class="badge bg-<%= task.status === 'completed' ? 'success' : 'warning' %> mt-2">
+              <%= task.status %>
+            </span>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
